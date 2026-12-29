@@ -1,4 +1,4 @@
-const CACHE='anb-gh-shell-v2';const ASSETS=['./','./index.html','./style.css','./engine.js','./config.js','./app.js','./app.js?v=20261229-3','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='anb-gh-shell-v3';const ASSETS=['./','./index.html','./style.css','./engine.js','./config.js','./app.js','./app.js?v=20261229-4','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const assetUrls=()=>ASSETS.map(x=>new URL(x,self.registration.scope));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assetUrls().map(u=>new Request(u.href,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('anb-gh-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
